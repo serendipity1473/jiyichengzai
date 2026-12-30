@@ -1,0 +1,6 @@
+# Local plaintext texts & private local indexes (NEVER push to public GitHub!)
+texts/
+00_*.md
+202*.md
+*.csv
+.DS_Store

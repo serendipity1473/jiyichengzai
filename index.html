@@ -1,0 +1,2841 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>记忆承载 · 付费文与关联普通文章图谱（2021–2026）</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf9f6;
+      --ink: #1c1917;
+      --ink-2: #57534e;
+      --ink-3: #8a847c;
+      --border: #e7e3db;
+      --border-strong: #d6d0c4;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --wx: #07c160;
+      --wx-dark: #05964b;
+      --wx-soft: #ecfdf5;
+      --direct: #1d4ed8;
+      --direct-soft: #eff6ff;
+      --near: #b45309;
+      --near-soft: #fffbeb;
+      --cross: #0f766e;
+      --cross-soft: #f0fdfa;
+      --indep: #57534e;
+      --indep-soft: #f5f5f4;
+      --read: #15803d;
+      --read-soft: #dcfce7;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(28, 25, 23, 0.05), 0 4px 16px rgba(28, 25, 23, 0.03);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 364px 1fr;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .app.immersive {
+      grid-template-columns: 0px 1fr;
+    }
+    .app.immersive .sidebar {
+      display: none;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      min-width: 0;
+    }
+    .sidebar-mobile-close {
+      display: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .brand {
+      padding: 15px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .dash-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dash-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dash-count {
+      background: var(--read-soft);
+      color: var(--read);
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .dash-btn:hover .dash-count { background: rgba(255,255,255,0.2); color: #fff; }
+    .brand-sub {
+      margin-top: 5px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      line-height: 1.45;
+    }
+
+    .controls {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 32px 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+    }
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      cursor: pointer;
+      font-size: 16px;
+      display: none;
+      padding: 4px 6px;
+    }
+    .search-clear.visible { display: block; }
+
+    .year-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .sidebar-subcontrols {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .mini-seg {
+      display: inline-flex;
+      background: #eceae3;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-seg button {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-seg button.active {
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+    .pill.star.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .paid-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 10px calc(24px + env(safe-area-inset-bottom));
+    }
+    .paid-item {
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      margin-bottom: 4px;
+      transition: background .12s, border-color .12s;
+    }
+    .paid-item:hover { background: var(--surface-soft); border-color: var(--border); }
+    .paid-item.active {
+      background: #fffaf0;
+      border-color: #f59e0b;
+      box-shadow: 0 1px 4px rgba(180, 83, 9, 0.08);
+    }
+    .paid-item.is-read .paid-item-title { color: var(--ink-2); }
+    .paid-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+    .paid-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .paid-item-badges {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .mini-badge {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--ink-2);
+    }
+    .mini-badge.rel { background: var(--direct-soft); color: var(--direct); font-weight: 500; }
+    .mini-badge.curated { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .mini-badge.evol { background: var(--cross-soft); color: var(--cross); font-weight: 600; }
+    .mini-badge.hit { background: var(--wx-soft); color: var(--wx-dark); font-weight: 600; }
+
+    /* Read toggle button */
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .read-btn:hover { border-color: var(--read); color: var(--read); }
+    .read-btn.checked {
+      background: var(--read-soft);
+      border-color: #86efac;
+      color: var(--read);
+      font-weight: 600;
+    }
+    .read-time {
+      font-size: 11px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main Panel */
+    .main {
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px 30px calc(72px + env(safe-area-inset-bottom));
+      scroll-behavior: smooth;
+    }
+    .app.immersive .main {
+      padding: 18px 28px 80px;
+    }
+    .main-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .app.immersive .main-inner {
+      max-width: 920px;
+    }
+
+    /* Inline Minimalist 14-Day Reading Chart Card (matches user's preferred screenshot aesthetic!) */
+    .inline-chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .inline-chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inline-chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .inline-chart-kpi {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .inline-chart-kpi strong { color: var(--accent); font-weight: 700; }
+    .inline-chart-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .text-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .text-link-btn:hover { background: var(--bg); color: var(--ink); }
+
+    .bars-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .bars-wrap::-webkit-scrollbar { display: none; }
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(28px, 1fr));
+      gap: 6px;
+      align-items: end;
+      height: 112px;
+      padding-top: 16px;
+      min-width: 420px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .bar-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      min-height: 14px;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 24px;
+      border-radius: 5px 5px 2px 2px;
+      background: var(--accent);
+      min-height: 4px;
+      transition: height .2s;
+    }
+    .bar-fill.zero {
+      background: #e7e3db;
+      height: 4px !important;
+      border-radius: 999px;
+    }
+    .bar-fill.today {
+      background: var(--wx-dark);
+    }
+    .bar-date {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-date.today { color: var(--ink); font-weight: 600; }
+
+    /* Hero Paid Essay Card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .kicker-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .kicker-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .kicker-tag.nojump {
+      background: #f5f5f4;
+      color: #57534e;
+      font-weight: 500;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.38;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .hero-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary.open { background: var(--accent); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-soft); border-color: var(--ink); }
+    .hero-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .hero-stats strong { color: var(--ink); }
+
+    /* Author Thought Evolution Card */
+    .evol-box {
+      margin-top: 16px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+    .evol-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .evol-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cross);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .evol-tracks {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .evol-track {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #ccfbf1;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .evol-track-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .evol-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-left: 2px solid #5eead4;
+      padding-left: 12px;
+      margin-left: 4px;
+    }
+    .evol-step {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      position: relative;
+    }
+    .evol-step::before {
+      content: "";
+      position: absolute;
+      left: -17px;
+      top: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #14b8a6;
+    }
+    .evol-step:last-child { color: var(--ink); font-weight: 500; }
+    .evol-step:last-child::before { background: var(--accent); }
+    .evol-period {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--cross);
+      margin-right: 6px;
+    }
+    .evol-step:last-child .evol-period { color: var(--accent); }
+
+    /* Spacious Full-Flow Paid Essay Reader + Full Vertical Numbered TOC (ZERO truncation!) */
+    .reader-box {
+      display: none;
+      margin-top: 18px;
+      background: #fffdf9;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .reader-box.open { display: block; }
+    .reader-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 20px;
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .reader-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .font-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .font-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Vertical Full-Text TOC */
+    .reader-toc-panel {
+      margin: 18px auto 0;
+      max-width: 820px;
+      padding: 0 24px;
+    }
+    .reader-toc-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .reader-toc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+      transition: background .12s;
+    }
+    .toc-item:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .toc-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 22px;
+      line-height: 22px;
+      text-align: center;
+      border-radius: 6px;
+      background: #ece7dc;
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+    .toc-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .reader-body {
+      padding: 24px 40px 36px;
+      font-size: 17px;
+      line-height: 1.95;
+      color: #292524;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .reader-body.fs-sm { font-size: 15px; line-height: 1.88; }
+    .reader-body.fs-lg { font-size: 19.5px; line-height: 2.0; }
+    .reader-body h3 {
+      margin: 30px 0 14px;
+      font-size: 1.15em;
+      color: var(--accent);
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-strong);
+      scroll-margin-top: 66px;
+      line-height: 1.5;
+    }
+    .reader-body p {
+      margin: 0 0 16px;
+      text-align: justify;
+    }
+    .reader-footer {
+      padding: 16px 26px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface-soft);
+      border-radius: 0 0 16px 16px;
+    }
+
+    /* Associated Articles Panel */
+    .rel-section { margin-top: 22px; }
+    .tabs-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-bottom: 10px;
+      padding-bottom: 2px;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+    .tabs {
+      display: inline-flex;
+      gap: 6px;
+      min-width: 100%;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .rel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .rel-toolbar-left, .rel-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .auto-read-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .sub-search {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 12.5px;
+      background: #fff;
+      color: var(--ink);
+      width: 200px;
+      outline: none;
+    }
+    .sub-search:focus { border-color: var(--accent); }
+
+    .article-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .art-card {
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color .14s, box-shadow .14s;
+    }
+    .art-card:hover {
+      border-color: var(--wx);
+      box-shadow: 0 3px 12px rgba(7, 193, 96, 0.07);
+    }
+    .art-card.no-wx:hover {
+      border-color: var(--accent);
+      box-shadow: 0 3px 12px rgba(180, 83, 9, 0.07);
+    }
+    .art-card.is-read { background: #fcfcfa; }
+    .art-card.is-read .art-title { color: var(--ink-2); }
+
+    .art-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .art-link-area {
+      min-width: 0;
+      flex: 1;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      display: block;
+    }
+    .art-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .art-date {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .type-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .type-direct, .type-chain, .type-shell { background: var(--direct-soft); color: var(--direct); }
+    .type-preheat, .type-topic_near { background: var(--near-soft); color: var(--near); }
+    .type-topic_cross { background: var(--cross-soft); color: var(--cross); }
+    .type-window { background: var(--indep-soft); color: var(--indep); }
+
+    .gap-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+    .art-acct { font-size: 11px; color: var(--ink-3); }
+    .art-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 3px;
+    }
+    .art-reason {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .art-right {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .read-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .wx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--wx-soft);
+      color: var(--wx-dark);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .wx-pill:hover { background: #d1fae5; }
+    .wx-pill.fallback {
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* Cross-period stance contrast box inside cross-period ordinary cards */
+    .diff-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #f8faf9;
+      border: 1px solid #d1e7e2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .diff-col {
+      min-width: 0;
+    }
+    .diff-col.late {
+      border-left: 2px solid #f59e0b;
+      padding-left: 10px;
+    }
+    .diff-label {
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-size: 11.5px;
+    }
+    .diff-col.early .diff-label { color: var(--cross); }
+    .diff-col.late .diff-label { color: var(--accent); }
+    .diff-text { color: var(--ink-2); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--ink-3);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
+    /* Modals */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-card {
+      background: #fffdf9;
+      width: min(840px, 100%);
+      max-height: 90dvh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+    }
+    .modal-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .modal-title { margin: 0; font-size: 17px; line-height: 1.4; }
+    .modal-sub { font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+    .modal-close {
+      border: none;
+      background: var(--bg);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+    .modal-body {
+      padding: 20px 22px 26px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #292524;
+    }
+    .modal-body p { margin: 0 0 14px; }
+
+    /* Dashboard Modal — Full-bleed spacious single-scroll sheet (NO nested scrollbars!) */
+    .dash-card {
+      background: #f8f7f4;
+      width: min(1060px, 96vw);
+      max-height: 92dvh;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.24);
+    }
+    .dash-body {
+      padding: 20px 24px 28px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-3); }
+    .kpi-val { font-size: 24px; font-weight: 700; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+
+    /* Activity Card (inspired by crisp blue GitHub/Apple-style annual heatmap!) */
+    .activity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px 16px;
+      margin-bottom: 16px;
+    }
+    .activity-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .activity-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .activity-year-sel {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .activity-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .act-tab {
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      color: var(--ink-3);
+      cursor: pointer;
+      padding: 4px 2px;
+      font-weight: 500;
+      transition: color .14s;
+    }
+    .act-tab:hover { color: var(--ink); }
+    .act-tab.active { color: var(--ink); font-weight: 700; }
+
+    /* Heatmap grid: 7 rows x N weeks, clean rounded cells */
+    .hm-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    .hm-inner {
+      min-width: 760px;
+    }
+    .hm-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 4px;
+    }
+    .hm-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      background: #f0f1f3;
+      cursor: pointer;
+      transition: background-color .2s ease, transform .1s ease, outline .1s ease;
+    }
+    .hm-cell:hover { transform: scale(1.18); outline: 1.5px solid #0b74ff; z-index: 2; position: relative; }
+    .hm-cell.empty { background: #f0f1f3; opacity: 0.45; pointer-events: none; }
+    .hm-cell.l1 { background: #bfdbfe; }
+    .hm-cell.l2 { background: #60a5fa; }
+    .hm-cell.l3 { background: #0b74ff; }
+    .hm-cell.l4 { background: #00428a; }
+    .hm-cell.dot-on { background: #0b74ff; }
+
+    .hm-months {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+    .hm-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+    .hm-tip {
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+      min-height: 18px;
+    }
+    .hm-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .hm-legend-box {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Weekly bar & Cumulative SVG chart inside activity card */
+    .weekly-bars {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(28px, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 148px;
+      padding-top: 20px;
+      min-width: 520px;
+    }
+    .wbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .wbar-num { font-size: 11px; font-weight: 600; color: #0b74ff; min-height: 14px; font-variant-numeric: tabular-nums; }
+    .wbar-fill { width: 100%; max-width: 24px; border-radius: 6px 6px 3px 3px; background: #0b74ff; min-height: 4px; }
+    .wbar-fill.zero { background: #eceef2; height: 4px !important; border-radius: 999px; }
+    .wbar-label { font-size: 10.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+    .cum-svg {
+      width: 100%;
+      height: 165px;
+      display: block;
+    }
+
+    /* Single-scroll log list — NO inner max-height / overflow scrollbar! */
+    .log-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .dash-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Unlock / Auth Modal */
+    .auth-card {
+      background: var(--surface);
+      width: min(420px, 94vw);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+    }
+    .auth-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .auth-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    .auth-field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+    }
+    .auth-err {
+      font-size: 12.5px;
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: none;
+    }
+    .auth-err.show { display: block; }
+    .lock-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font-size: 11.5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lock-btn.unlocked {
+      background: var(--read-soft);
+      border-color: #86efac;
+      color: var(--read);
+      font-weight: 600;
+    }
+
+    /* Mobile top sticky navigation */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mobile-brand {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+      }
+      .mobile-bar { display: flex; }
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform .22s ease;
+        padding-top: env(safe-area-inset-top);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-mobile-close { display: inline-flex; }
+      .main {
+        flex: 1;
+        height: auto;
+        padding: 12px 12px calc(64px + env(safe-area-inset-bottom));
+      }
+      .inline-chart-card { padding: 13px 14px; }
+      .hero-card { padding: 16px; border-radius: 14px; }
+      .hero-title { font-size: 19px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-row { width: 100%; }
+      .btn-primary, .btn-secondary { flex: 1; justify-content: center; padding: 10px 12px; }
+      .reader-toolbar { padding: 10px 14px; }
+      .reader-toc-panel { padding: 0 12px; }
+      .reader-body { padding: 18px 16px 26px; font-size: 16px; line-height: 1.88; }
+      .reader-body.fs-sm { font-size: 14.5px; }
+      .reader-body.fs-lg { font-size: 18px; }
+      .rel-toolbar { padding: 10px 12px; }
+      .sub-search { width: 100%; }
+      .art-main-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .art-right { width: 100%; justify-content: space-between; padding-top: 8px; border-top: 1px dashed var(--border); }
+      .read-col { flex-direction: row; align-items: center; gap: 8px; }
+      .diff-box { grid-template-columns: 1fr; gap: 8px; }
+      .diff-col.late { border-left: none; border-top: 1px dashed #cbd5e1; padding-left: 0; padding-top: 8px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal-mask { padding: 0; }
+      .dash-card { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+      .dash-body { padding: 14px 14px 22px; }
+      .activity-card { padding: 14px 14px 12px; }
+      .dash-actions { padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <div class="mobile-bar">
+      <div class="mobile-brand"><span class="brand-dot"></span>记忆承载 · 图谱</div>
+      <div class="mobile-btns">
+        <button class="pill" id="mobileLockBtn" title="付费全文解锁状态">🔒</button>
+        <button class="pill" id="mobileDashBtn">📊 看板 <span id="mobileDashBadge">0</span></button>
+        <button class="pill active" id="mobileMenuBtn">📚 选付费文</button>
+      </div>
+    </div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-row">
+          <div class="brand-title"><span class="brand-dot"></span>记忆承载 · 付费文图谱</div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="lock-btn" id="lockStatusBtn" title="解锁或锁定付费全文">🔒 未解锁</button>
+            <button class="dash-btn" id="openDashBtn" title="查看详细统计、导出 CSV 与跨设备同步">
+              📊 看板 <span class="dash-count" id="dashBadge">0</span>
+            </button>
+            <button class="sidebar-mobile-close" id="sidebarCloseBtn">返回</button>
+          </div>
+        </div>
+        <div class="brand-sub" id="globalStats">加载中…</div>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <input id="globalSearch" type="text" placeholder="搜索付费文、普通文标题或关键词…" />
+          <button class="search-clear" id="searchClear" title="清空">×</button>
+        </div>
+        <div class="year-pills" id="yearPills"></div>
+        <div class="sidebar-subcontrols">
+          <div class="mini-seg" id="paidReadFilter">
+            <button data-v="all" class="active">全部</button>
+            <button data-v="unread">未读</button>
+            <button data-v="read">已读</button>
+          </div>
+          <div class="mini-seg" id="paidSortCtrl" title="付费主文排序">
+            <button data-v="desc" class="active">倒序↓</button>
+            <button data-v="asc">正序↑</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="paid-list" id="paidList"></div>
+    </aside>
+
+    <main class="main" id="mainPane">
+      <div class="main-inner">
+        <div id="mainContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fallback inline reader modal for ordinary articles lacking WeChat URL -->
+  <div class="modal-mask" id="modalMask">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <div class="modal-sub" id="modalSub"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="read-btn" id="modalReadBtn"></button>
+          <button class="modal-close" id="modalClose" title="关闭">×</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Reading Dashboard Modal (Full single-scroll sheet) -->
+  <div class="modal-mask" id="dashMask">
+    <div class="dash-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">📊 阅读活动与统计看板</h3>
+          <div class="modal-sub">数据保存在本机浏览器（localStorage），支持导出 CSV / JSON 或用同步码在电脑与手机间互传</div>
+        </div>
+        <button class="modal-close" id="dashClose" title="关闭">×</button>
+      </div>
+      <div class="dash-body" id="dashBody"></div>
+      <div class="dash-actions" id="dashFooterActions">
+        <button class="btn-primary" id="exportCsvBtn">导出统计 CSV</button>
+        <button class="btn-secondary" id="exportJsonBtn">导出备份 JSON</button>
+        <button class="btn-secondary" id="importJsonBtn">导入备份 JSON</button>
+        <button class="btn-secondary" id="copySyncBtn">复制跨设备同步码</button>
+        <button class="btn-secondary" id="pasteSyncBtn">粘贴同步码合并</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="importFileInput" accept=".json" style="display:none" />
+
+  <!-- Encrypted Paid Vault Unlock Modal -->
+  <div class="modal-mask" id="authMask">
+    <div class="auth-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">🔒 解锁付费全文</h3>
+          <div class="modal-sub">付费正文采用 AES-256-GCM 端到端加密存储，仅输入正确账号密码后在您本机浏览器解密</div>
+        </div>
+        <button class="modal-close" id="authClose" title="关闭">×</button>
+      </div>
+      <form class="auth-body" id="authForm">
+        <div class="auth-field">
+          <label for="authUser">账号</label>
+          <input id="authUser" type="text" autocomplete="username" placeholder="请输入账号" required />
+        </div>
+        <div class="auth-field">
+          <label for="authPass">密码</label>
+          <input id="authPass" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+        </div>
+        <label class="auto-read-label">
+          <input type="checkbox" id="authRemember" checked />
+          在本机浏览器记住解锁状态（无需每次重输）
+        </label>
+        <div class="auth-err" id="authErr"></div>
+        <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%;justify-content:center;">验证并解密阅读</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./atlas_data.js"></script>
+  <script>
+    (function() {
+      const DATA = window.ATLAS_DATA;
+      const STORAGE_KEY = "jiyichengzai_read_log_v1";
+      const PREF_KEY = "jiyichengzai_prefs_v1";
+
+      if (!DATA || !DATA.paid) {
+        document.getElementById("mainContent").innerHTML =
+          '<div class="empty-state">未找到 atlas_data.js，请确保 index.html 与 atlas_data.js 在同一目录内。</div>';
+        return;
+      }
+
+      // Lazy dynamic <script> loader (works on BOTH GitHub Pages HTTPS and local file://!)
+      const loadedScripts = {};
+      function loadScriptOnce(src) {
+        if (loadedScripts[src]) return loadedScripts[src];
+        loadedScripts[src] = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = src;
+          s.async = true;
+          s.onload = () => resolve(true);
+          s.onerror = () => {
+            delete loadedScripts[src];
+            reject(new Error("加载失败: " + src));
+          };
+          document.head.appendChild(s);
+        });
+        return loadedScripts[src];
+      }
+
+      // AES-256-GCM + PBKDF2-SHA256 client-side vault decryption (zero password stored in code!)
+      const AUTH_STORE_KEY = "jiyichengzai_vault_cred_v1";
+      const isFileProto = location.protocol === "file:";
+      const hasWebCrypto = !!(window.crypto && window.crypto.subtle);
+
+      function getSavedSecret() {
+        try {
+          return sessionStorage.getItem(AUTH_STORE_KEY) || localStorage.getItem(AUTH_STORE_KEY) || "";
+        } catch (e) { return ""; }
+      }
+      function saveSecret(sec, remember) {
+        try {
+          sessionStorage.setItem(AUTH_STORE_KEY, sec);
+          if (remember) localStorage.setItem(AUTH_STORE_KEY, sec);
+          else localStorage.removeItem(AUTH_STORE_KEY);
+        } catch (e) {}
+      }
+      function clearSecret() {
+        try {
+          sessionStorage.removeItem(AUTH_STORE_KEY);
+          localStorage.removeItem(AUTH_STORE_KEY);
+        } catch (e) {}
+        window.PAID_TEXTS = {};
+        window.FALLBACK_TEXTS = null;
+        Object.keys(decryptedChunks).forEach(k => delete decryptedChunks[k]);
+        updateLockUi();
+      }
+
+      let activeSecret = getSavedSecret();
+      const decryptedChunks = {};
+      let pendingAuthResolve = null;
+
+      function updateLockUi() {
+        const btn = document.getElementById("lockStatusBtn");
+        const mBtn = document.getElementById("mobileLockBtn");
+        if (isFileProto) {
+          if (btn) { btn.textContent = "📂 本地直读"; btn.className = "lock-btn unlocked"; }
+          if (mBtn) mBtn.textContent = "📂";
+          return;
+        }
+        const unlocked = !!activeSecret;
+        if (btn) {
+          btn.textContent = unlocked ? "🔓 已解锁" : "🔒 未解锁";
+          btn.className = "lock-btn" + (unlocked ? " unlocked" : "");
+          btn.title = unlocked ? "已解锁付费全文（点击可退出锁定）" : "点击输入账号密码解锁付费全文";
+        }
+        if (mBtn) {
+          mBtn.textContent = unlocked ? "🔓" : "🔒";
+        }
+      }
+
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      async function decryptChunkPkg(pkg, secretStr) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw", enc.encode(secretStr), { name: "PBKDF2" }, false, ["deriveKey"]
+        );
+        const aesKey = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64ToBytes(pkg.salt), iterations: pkg.iter, hash: "SHA-256" },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(pkg.iv) },
+          aesKey,
+          b64ToBytes(pkg.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+
+      function promptForUnlock(verifyChunkKey) {
+        return new Promise((resolve) => {
+          pendingAuthResolve = { resolve, verifyChunkKey };
+          document.getElementById("authErr").classList.remove("show");
+          document.getElementById("authErr").textContent = "";
+          document.getElementById("authPass").value = "";
+          document.getElementById("authMask").classList.add("open");
+          setTimeout(() => {
+            const uEl = document.getElementById("authUser");
+            if (uEl.value) document.getElementById("authPass").focus();
+            else uEl.focus();
+          }, 50);
+        });
+      }
+
+      async function ensureChunkLoaded(chunkKey) {
+        if (decryptedChunks[chunkKey]) return true;
+        // Local file:// mode uses unencrypted local ./texts/ directly
+        if (isFileProto || !hasWebCrypto) {
+          await loadScriptOnce(`./texts/${chunkKey}.js`);
+          decryptedChunks[chunkKey] = true;
+          return true;
+        }
+        // Online HTTPS mode uses AES-256-GCM encrypted ./texts_enc/<chunk>.enc.js
+        await loadScriptOnce(`./texts_enc/${chunkKey}.enc.js`);
+        const pkg = (window.ENC_CHUNKS || {})[chunkKey];
+        if (!pkg) throw new Error("加密分片缺失");
+
+        if (activeSecret) {
+          try {
+            const obj = await decryptChunkPkg(pkg, activeSecret);
+            if (chunkKey === "fallback") window.FALLBACK_TEXTS = obj;
+            else window.PAID_TEXTS = Object.assign(window.PAID_TEXTS || {}, obj);
+            decryptedChunks[chunkKey] = true;
+            updateLockUi();
+            return true;
+          } catch (e) {
+            // Stored credential invalid -> clear and re-prompt
+            activeSecret = "";
+            clearSecret();
+          }
+        }
+        const ok = await promptForUnlock(chunkKey);
+        return ok;
+      }
+
+      document.getElementById("authForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const u = document.getElementById("authUser").value.trim();
+        const pw = document.getElementById("authPass").value;
+        const remember = document.getElementById("authRemember").checked;
+        const errEl = document.getElementById("authErr");
+        const submitBtn = document.getElementById("authSubmitBtn");
+        errEl.classList.remove("show");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "正在验证并解密…";
+        try {
+          const chunkKey = (pendingAuthResolve && pendingAuthResolve.verifyChunkKey) || "paid_2026";
+          await loadScriptOnce(`./texts_enc/${chunkKey}.enc.js`);
+          const pkg = (window.ENC_CHUNKS || {})[chunkKey];
+          const candSecret = `${u}:${pw}`;
+          const obj = await decryptChunkPkg(pkg, candSecret);
+          activeSecret = candSecret;
+          saveSecret(candSecret, remember);
+          if (chunkKey === "fallback") window.FALLBACK_TEXTS = obj;
+          else window.PAID_TEXTS = Object.assign(window.PAID_TEXTS || {}, obj);
+          decryptedChunks[chunkKey] = true;
+          updateLockUi();
+          document.getElementById("authMask").classList.remove("open");
+          const cb = pendingAuthResolve;
+          pendingAuthResolve = null;
+          if (cb) cb.resolve(true);
+        } catch (err) {
+          errEl.textContent = "账号或密码错误，解密验证未通过，请重试。";
+          errEl.classList.add("show");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "验证并解密阅读";
+        }
+      };
+
+      const closeAuthModal = () => {
+        document.getElementById("authMask").classList.remove("open");
+        if (pendingAuthResolve) {
+          const cb = pendingAuthResolve;
+          pendingAuthResolve = null;
+          cb.resolve(false);
+        }
+      };
+      document.getElementById("authClose").onclick = closeAuthModal;
+      document.getElementById("authMask").onclick = (e) => { if (e.target.id === "authMask") closeAuthModal(); };
+
+      const handleLockBtnClick = () => {
+        if (isFileProto) return;
+        if (activeSecret) {
+          if (confirm("确定要退出解锁并锁定付费全文吗？")) {
+            activeSecret = "";
+            clearSecret();
+            state.readerOpen = false;
+            state.immersive = false;
+            document.getElementById("appRoot").classList.remove("immersive");
+            renderMain();
+          }
+        } else {
+          promptForUnlock("paid_2026").then(ok => {
+            if (ok) renderMain();
+          });
+        }
+      };
+      document.getElementById("lockStatusBtn").onclick = handleLockBtnClick;
+      document.getElementById("mobileLockBtn").onclick = handleLockBtnClick;
+
+      function loadReadMap() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+      }
+      function saveReadMap(map) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+      }
+      function loadPrefs() {
+        try { return JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); } catch (e) { return {}; }
+      }
+      function savePrefs(p) {
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch (e) {}
+      }
+
+      let readMap = loadReadMap();
+      const prefs = loadPrefs();
+
+      const state = {
+        year: "ALL",
+        query: "",
+        paidReadFilter: "all",
+        paidSort: "desc",
+        selectedPaidId: DATA.paid[0].id,
+        relTab: "rel",
+        freeReadFilter: "all",
+        freeSort: "desc",
+        subQuery: "",
+        readerOpen: false,
+        readerLoading: false,
+        immersive: false,
+        evolOpen: true,
+        chartOpen: prefs.chartOpen !== undefined ? prefs.chartOpen : true,
+        fontSize: prefs.fontSize || "md",
+        autoMarkOnClick: prefs.autoMarkOnClick !== undefined ? prefs.autoMarkOnClick : true,
+        modalItemKey: null,
+        modalItemMeta: null,
+        dashMode: "daily", // daily (heatmap) | weekly | cumulative
+        dashYear: new Date().getFullYear(),
+        dashLogLimit: 12,
+      };
+
+      const TYPE_LABELS = {
+        direct: "直接承接",
+        chain: "链式追问",
+        shell: "导读壳",
+        preheat: "前置预热",
+        topic_near: "同期主题",
+        topic_cross: "跨期同源",
+        window: "同期独立",
+      };
+
+      const ACCT_LABELS = {
+        "jiyichengzai": "记忆承载",
+        "jiyichengzai-3": "记忆承载3",
+        "renjian-luopan": "人间罗盘",
+        "xifeng-luopan": "西风的罗盘",
+        "xifeng-zhinan": "西风的指南",
+      };
+
+      function paidKey(p) { return `p:${p.date}:${p.title}`; }
+      function freeKey(it) { return `f:${it.date}:${it.title}`; }
+
+      function nowLocalIso() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, "0");
+        const yyyy = d.getFullYear(), mm = pad(d.getMonth() + 1), dd = pad(d.getDate());
+        const hh = pad(d.getHours()), mi = pad(d.getMinutes()), ss = pad(d.getSeconds());
+        return { iso: `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`, date: `${yyyy}-${mm}-${dd}` };
+      }
+      function fmtShortTime(iso) { return iso ? iso.slice(5, 16) : ""; }
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      }
+      function fmtWords(n) {
+        if (!n) return "";
+        return n >= 10000 ? (n / 10000).toFixed(1) + "万字" : n.toLocaleString() + "字";
+      }
+
+      function computeReadStats() {
+        const entries = Object.entries(readMap).map(([k, v]) => ({ key: k, ...v }));
+        const today = nowLocalIso().date;
+        const todayCnt = entries.filter(x => x.readDate === today).length;
+        const paidCnt = entries.filter(x => x.type === "paid").length;
+        const freeCnt = entries.filter(x => x.type === "free").length;
+
+        const dayCounts = {};
+        entries.forEach(x => { if (x.readDate) dayCounts[x.readDate] = (dayCounts[x.readDate] || 0) + 1; });
+
+        const pad = n => String(n).padStart(2, "0");
+        const fmtD = dt => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+
+        let streak = 0;
+        const dCursor = new Date();
+        if (!dayCounts[fmtD(dCursor)]) dCursor.setDate(dCursor.getDate() - 1);
+        while (dayCounts[fmtD(dCursor)]) {
+          streak++;
+          dCursor.setDate(dCursor.getDate() - 1);
+        }
+
+        const last14 = [];
+        for (let i = 13; i >= 0; i--) {
+          const dt = new Date();
+          dt.setDate(dt.getDate() - i);
+          const ds = fmtD(dt);
+          last14.push({ date: ds, label: ds.slice(5), count: dayCounts[ds] || 0, isToday: ds === today });
+        }
+        const sum14 = last14.reduce((a, b) => a + b.count, 0);
+        return { entries, today, todayCnt, paidCnt, freeCnt, streak, dayCounts, last14, sum14 };
+      }
+
+      function toggleRead(key, meta, forceTrue = false) {
+        if (readMap[key] && !forceTrue) {
+          delete readMap[key];
+        } else if (!readMap[key]) {
+          const ts = nowLocalIso();
+          readMap[key] = {
+            readAt: ts.iso,
+            readDate: ts.date,
+            type: meta.type,
+            title: meta.title,
+            articleDate: meta.articleDate,
+            paidId: meta.paidId || null,
+            chars: meta.chars || 0,
+          };
+        }
+        saveReadMap(readMap);
+        updateGlobalHeader();
+        renderInlineChart();
+      }
+
+      function updateGlobalHeader() {
+        const st = computeReadStats();
+        document.getElementById("dashBadge").textContent = st.entries.length;
+        document.getElementById("mobileDashBadge").textContent = st.entries.length;
+        document.getElementById("globalStats").textContent =
+          `${DATA.stats.paidCount} 付费（已读 ${st.paidCnt}）· ${DATA.stats.freeCount.toLocaleString()} 普通（已读 ${st.freeCnt}）`;
+      }
+
+      function renderInlineChart() {
+        // Dashboard chart lives exclusively inside the 📊 看板 modal (clean main view)
+      }
+
+      // Year pills
+      const years = ["ALL", "CURATED", "2026", "2025", "2024", "2023", "2022", "2021"];
+      const yearLabels = { ALL: "全部", CURATED: "⭐精选", "2026": "2026", "2025": "2025", "2024": "2024", "2023": "2023", "2022": "2022", "2021": "2021" };
+      const pillsEl = document.getElementById("yearPills");
+
+      function renderPills() {
+        pillsEl.innerHTML = years.map(y =>
+          `<button class="pill ${y === "CURATED" ? "star" : ""} ${state.year === y ? "active" : ""}" data-y="${y}">${yearLabels[y]}</button>`
+        ).join("");
+        pillsEl.querySelectorAll(".pill").forEach(btn => {
+          btn.onclick = () => { state.year = btn.dataset.y; renderSidebar(); };
+        });
+      }
+
+      function getFilteredPaid() {
+        const q = state.query.trim().toLowerCase();
+        let arr = DATA.paid.filter(p => {
+          if (state.year === "CURATED" && !p.curated) return false;
+          if (state.year !== "ALL" && state.year !== "CURATED" && !p.date.startsWith(state.year)) return false;
+          const isR = !!readMap[paidKey(p)];
+          if (state.paidReadFilter === "read" && !isR) return false;
+          if (state.paidReadFilter === "unread" && isR) return false;
+          if (!q) return true;
+          if (p.title.toLowerCase().includes(q) || p.date.includes(q)) return true;
+          return p.items.some(it =>
+            it.title.toLowerCase().includes(q) || (it.reason && it.reason.toLowerCase().includes(q))
+          );
+        });
+        arr = arr.slice().sort((a, b) => {
+          const cmp = a.date.localeCompare(b.date) || (a.id - b.id);
+          return state.paidSort === "desc" ? -cmp : cmp;
+        });
+        return arr;
+      }
+
+      function renderSidebar() {
+        updateGlobalHeader();
+        renderPills();
+        const list = getFilteredPaid();
+        const q = state.query.trim().toLowerCase();
+        const listEl = document.getElementById("paidList");
+        if (!list.length) {
+          listEl.innerHTML = '<div class="empty-state" style="margin:12px 4px;padding:24px 12px;">没有匹配的付费文章</div>';
+          return;
+        }
+        listEl.innerHTML = list.map(p => {
+          const relCnt = p.counts.qa + p.counts.near + p.counts.cross;
+          const pRec = readMap[paidKey(p)];
+          const isR = !!pRec;
+          let hitBadge = "";
+          if (q) {
+            const hits = p.items.filter(it =>
+              it.title.toLowerCase().includes(q) || (it.reason && it.reason.toLowerCase().includes(q))
+            ).length;
+            if (hits > 0) hitBadge = `<span class="mini-badge hit">命中 ${hits}</span>`;
+          }
+          return `
+            <div class="paid-item ${p.id === state.selectedPaidId ? "active" : ""} ${isR ? "is-read" : ""}" data-id="${p.id}">
+              <div class="paid-item-meta">
+                <span>#${String(p.id).padStart(3, "0")} · ${p.date}</span>
+                <span>${fmtWords(p.chars)}</span>
+              </div>
+              <div class="paid-item-title">${esc(p.title)}</div>
+              <div class="paid-item-badges">
+                <div class="badge-group">
+                  <span class="mini-badge rel">${relCnt} 关联</span>
+                  ${p.curated ? '<span class="mini-badge curated">⭐ 精选</span>' : ""}
+                  ${p.evols && p.evols.length ? '<span class="mini-badge evol">🔄 演进</span>' : ""}
+                  ${hitBadge}
+                </div>
+                <button class="read-btn ${isR ? "checked" : ""}" data-paid-read="${p.id}" title="${isR ? "标记于 " + pRec.readAt + "（点击取消）" : "标为已读"}">
+                  ${isR ? "✓ 已读" : "○ 未读"}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll(".paid-item").forEach(el => {
+          el.onclick = () => {
+            state.selectedPaidId = Number(el.dataset.id);
+            state.readerOpen = false;
+            state.readerLoading = false;
+            state.immersive = false;
+            document.getElementById("appRoot").classList.remove("immersive");
+            state.relTab = "rel";
+            state.subQuery = "";
+            document.getElementById("sidebar").classList.remove("open");
+            renderSidebar();
+            renderInlineChart();
+            renderMain();
+            document.getElementById("mainPane").scrollTo({ top: 0, behavior: "smooth" });
+          };
+        });
+
+        listEl.querySelectorAll("[data-paid-read]").forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const id = Number(btn.dataset.paidRead);
+            const p = DATA.paid.find(x => x.id === id);
+            if (!p) return;
+            toggleRead(paidKey(p), {
+              type: "paid", title: p.title, articleDate: p.date, paidId: p.id, chars: p.chars,
+            });
+            renderSidebar();
+            if (id === state.selectedPaidId) renderMain();
+          };
+        });
+      }
+
+      function buildReaderParts(rawText) {
+        if (!rawText) return { html: "<p>暂无正文缓存。</p>", toc: [] };
+        const blocks = rawText.split(/\n\n+/);
+        const toc = [];
+        let hIdx = 0;
+        const html = blocks.map(b => {
+          const t = b.trim();
+          if (!t) return "";
+          if (t.startsWith("## ")) {
+            const label = t.slice(3).trim();
+            const hid = "sec_" + (hIdx++);
+            toc.push({ id: hid, num: String(toc.length + 1).padStart(2, "0"), label });
+            return `<h3 id="${hid}">${esc(label)}</h3>`;
+          }
+          return `<p>${esc(t).replace(/\n/g, "<br/>")}</p>`;
+        }).join("");
+        return { html, toc };
+      }
+
+      function renderMain() {
+        const p = DATA.paid.find(x => x.id === state.selectedPaidId) || DATA.paid[0];
+        const pKey = paidKey(p);
+        const pRec = readMap[pKey];
+        const isPaidRead = !!pRec;
+
+        const relCnt = p.counts.qa + p.counts.near + p.counts.cross;
+        const wxAvail = p.items.filter(it => it.wx).length;
+        const freeReadInPaid = p.items.filter(it => readMap[freeKey(it)]).length;
+
+        let items = p.items.filter(it => {
+          if (state.relTab === "rel") return it.t !== "window";
+          if (state.relTab === "qa") return it.t === "direct" || it.t === "chain" || it.t === "shell";
+          if (state.relTab === "near") return it.t === "preheat" || it.t === "topic_near";
+          if (state.relTab === "cross") return it.t === "topic_cross";
+          if (state.relTab === "window") return it.t === "window";
+          return true;
+        });
+
+        if (state.freeReadFilter === "read") {
+          items = items.filter(it => !!readMap[freeKey(it)]);
+        } else if (state.freeReadFilter === "unread") {
+          items = items.filter(it => !readMap[freeKey(it)]);
+        }
+
+        const sq = (state.subQuery || "").trim().toLowerCase();
+        if (sq) {
+          items = items.filter(it =>
+            it.title.toLowerCase().includes(sq) ||
+            (it.reason && it.reason.toLowerCase().includes(sq)) ||
+            it.date.includes(sq)
+          );
+        }
+
+        items = items.slice().sort((a, b) => {
+          const cmp = a.date.localeCompare(b.date) || a.title.localeCompare(b.title);
+          return state.freeSort === "desc" ? -cmp : cmp;
+        });
+
+        const paidTextRaw = (window.PAID_TEXTS || {})[String(p.id)];
+        const readerParts = (state.readerOpen && paidTextRaw) ? buildReaderParts(paidTextRaw) : { html: "", toc: [] };
+
+        const evolHtml = (p.evols && p.evols.length) ? `
+          <section class="evol-box">
+            <div class="evol-head" id="evolToggle">
+              <div class="evol-title">
+                <span>🔄 跨期思想演进 · 作者相较早年的想法变化</span>
+                ${p.evols.map(e => `<span class="gap-pill">${esc(e.tag)}</span>`).join("")}
+              </div>
+              <span style="font-size:12px;color:var(--cross);font-weight:600;">${state.evolOpen ? "收起 ▲" : "展开 ▼"}</span>
+            </div>
+            ${state.evolOpen ? `
+              <div class="evol-tracks">
+                ${p.evols.map(e => `
+                  <div class="evol-track">
+                    <div class="evol-track-name">${esc(e.tag)}</div>
+                    <div class="evol-steps">
+                      ${e.stages.map(s => `
+                        <div class="evol-step">
+                          <span class="evol-period">${esc(s.period)}</span>${esc(s.stance)}
+                        </div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </section>
+        ` : "";
+
+        const mainEl = document.getElementById("mainContent");
+        mainEl.innerHTML = `
+          <section class="hero-card">
+            <div class="hero-kicker">
+              <div class="kicker-left">
+                <span class="kicker-tag">付费主文 #${String(p.id).padStart(3, "0")}</span>
+                <span>${p.date}</span>
+                <span>·</span>
+                <span>约 ${fmtWords(p.chars)}</span>
+                ${p.curated ? '<span class="kicker-tag">⭐ 精选必读</span>' : ""}
+                <span class="kicker-tag nojump">本页直读 · 不跳转</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${isPaidRead ? `<span class="read-time">已读 ${fmtShortTime(pRec.readAt)}</span>` : ""}
+                <button class="read-btn ${isPaidRead ? "checked" : ""}" id="heroReadBtn">
+                  ${isPaidRead ? "✓ 已读" : "○ 标为已读"}
+                </button>
+              </div>
+            </div>
+
+            <h1 class="hero-title">${esc(p.title)}</h1>
+
+            <div class="hero-actions">
+              <div class="btn-row">
+                <button class="btn-primary ${state.readerOpen ? "open" : ""}" id="toggleReaderBtn">
+                  ${state.readerOpen ? "收起付费全文 ▲" : (isFileProto || activeSecret ? "📖 展开阅读本篇付费全文" : "🔒 解锁并阅读本篇付费全文")}
+                </button>
+                ${state.readerOpen ? `
+                  <button class="btn-secondary" id="immersiveBtn">
+                    ${state.immersive ? "退出全屏阅读 ⤡" : "⤢ 全屏沉浸阅读"}
+                  </button>
+                ` : ""}
+              </div>
+              <div class="hero-stats">
+                <span>强关联 <strong>${relCnt}</strong> 篇</span>
+                <span>普通文已读 <strong>${freeReadInPaid}/${p.items.length}</strong></span>
+                <span>微信直达 <strong>${wxAvail}/${p.items.length}</strong></span>
+              </div>
+            </div>
+
+            ${evolHtml}
+          </section>
+
+          <section class="reader-box ${state.readerOpen ? "open" : ""}" id="readerBox">
+            <div class="reader-toolbar">
+              <span><strong>${esc(p.title)}</strong></span>
+              <div class="reader-tools-right">
+                <div class="font-controls">
+                  <button class="font-btn ${state.fontSize === "sm" ? "active" : ""}" data-fs="sm">小</button>
+                  <button class="font-btn ${state.fontSize === "md" ? "active" : ""}" data-fs="md">中</button>
+                  <button class="font-btn ${state.fontSize === "lg" ? "active" : ""}" data-fs="lg">大</button>
+                </div>
+                <button class="font-btn" id="toolbarImmersiveBtn">${state.immersive ? "退出全屏" : "全屏"}</button>
+                <button class="font-btn" id="toolbarCollapseBtn">收起</button>
+              </div>
+            </div>
+            ${state.readerLoading ? `
+              <div class="empty-state" style="border:none;margin:20px;">正在按需加载 ${p.yr} 年正文分片…</div>
+            ` : `
+              ${readerParts.toc.length ? `
+                <div class="reader-toc-panel">
+                  <div class="reader-toc-card">
+                    <div class="reader-toc-head">
+                      <span>📑 本文完整章节目录（共 ${readerParts.toc.length} 节 · 点击直达）</span>
+                    </div>
+                    <div class="toc-list">
+                      ${readerParts.toc.map(t => `
+                        <button class="toc-item" data-jump="${t.id}">
+                          <span class="toc-num">${t.num}</span>
+                          <span class="toc-text">${esc(t.label)}</span>
+                        </button>
+                      `).join("")}
+                    </div>
+                  </div>
+                </div>
+              ` : ""}
+              <div class="reader-body fs-${state.fontSize}" id="readerBody">${readerParts.html}</div>
+              <div class="reader-footer">
+                <span class="read-time">${isPaidRead ? "✓ 已于 " + pRec.readAt + " 打卡已读" : "读完本篇了吗？点击右侧打卡记录时间"}</span>
+                <div class="btn-row">
+                  <button class="read-btn ${isPaidRead ? "checked" : ""}" id="footerReadBtn">
+                    ${isPaidRead ? "✓ 已读（点击取消）" : "✓ 读完了，标记已读"}
+                  </button>
+                  <button class="btn-secondary" id="footerCollapseBtn">收起全文去看关联文章 ↓</button>
+                </div>
+              </div>
+            `}
+          </section>
+
+          <section class="rel-section">
+            <div class="tabs-scroll">
+              <div class="tabs" id="relTabs">
+                <button class="tab ${state.relTab === "rel" ? "active" : ""}" data-tab="rel">全部强关联 (${relCnt})</button>
+                <button class="tab ${state.relTab === "qa" ? "active" : ""}" data-tab="qa">直接承接·追问 (${p.counts.qa})</button>
+                <button class="tab ${state.relTab === "near" ? "active" : ""}" data-tab="near">前置·同期主题 (${p.counts.near})</button>
+                <button class="tab ${state.relTab === "cross" ? "active" : ""}" data-tab="cross">跨期同源 (${p.counts.cross})</button>
+                <button class="tab ${state.relTab === "window" ? "active" : ""}" data-tab="window">同期独立文 (${p.counts.win})</button>
+              </div>
+            </div>
+
+            <div class="rel-toolbar">
+              <div class="rel-toolbar-left">
+                <div class="mini-seg" id="freeReadFilterCtrl">
+                  <button data-v="all" class="${state.freeReadFilter === "all" ? "active" : ""}">全部</button>
+                  <button data-v="unread" class="${state.freeReadFilter === "unread" ? "active" : ""}">未读</button>
+                  <button data-v="read" class="${state.freeReadFilter === "read" ? "active" : ""}">已读</button>
+                </div>
+                <div class="mini-seg" id="freeSortCtrl">
+                  <button data-v="desc" class="${state.freeSort === "desc" ? "active" : ""}">最新在前↓</button>
+                  <button data-v="asc" class="${state.freeSort === "asc" ? "active" : ""}">最早在前↑</button>
+                </div>
+                <label class="auto-read-label">
+                  <input type="checkbox" id="autoReadChk" ${state.autoMarkOnClick ? "checked" : ""} />
+                  点击文章自动标已读
+                </label>
+              </div>
+              <div class="rel-toolbar-right">
+                <input class="sub-search" id="subSearch" type="text" value="${esc(state.subQuery)}" placeholder="在本篇关联文中筛选…" />
+              </div>
+            </div>
+
+            <div class="article-list" id="articleList">
+              ${items.length ? items.map(it => {
+                const acct = ACCT_LABELS[it.acct] || it.acct || "公众号";
+                const tagName = TYPE_LABELS[it.t] || it.t;
+                const fKey = freeKey(it);
+                const fRec = readMap[fKey];
+                const isR = !!fRec;
+                const mainLinkHtml = it.wx
+                  ? `<a class="art-link-area" href="${esc(it.wx)}" target="_blank" rel="noopener noreferrer" data-wx-open="${esc(it.id)}">`
+                  : `<div class="art-link-area" data-fb-open="${esc(it.id)}">`;
+                const closeTag = it.wx ? "</a>" : "</div>";
+                const actionPill = it.wx
+                  ? `<a class="wx-pill" href="${esc(it.wx)}" target="_blank" rel="noopener noreferrer" data-wx-open="${esc(it.id)}">微信原文 ↗</a>`
+                  : `<button class="wx-pill fallback" data-fb-open="${esc(it.id)}">无原链·站内读</button>`;
+                const diffHtml = it.diff ? `
+                  <div class="diff-box">
+                    <div class="diff-col early">
+                      <div class="diff-label">🕰️ ${esc(it.diff.earlyLabel)}</div>
+                      <div class="diff-text">${esc(it.diff.earlyText)}</div>
+                    </div>
+                    <div class="diff-col late">
+                      <div class="diff-label">✨ ${esc(it.diff.lateLabel)}</div>
+                      <div class="diff-text">${esc(it.diff.lateText)}</div>
+                    </div>
+                  </div>
+                ` : "";
+
+                return `
+                  <div class="art-card ${it.wx ? "" : "no-wx"} ${isR ? "is-read" : ""}">
+                    <div class="art-main-row">
+                      ${mainLinkHtml}
+                        <div class="art-top">
+                          <span class="art-date">${it.date}</span>
+                          <span class="type-pill type-${it.t}">${tagName}</span>
+                          ${it.diff ? `<span class="gap-pill">${esc(it.diff.gap)}</span>` : ""}
+                          <span class="art-acct">${esc(acct)}</span>
+                        </div>
+                        <div class="art-title">${esc(it.title)}</div>
+                        ${it.reason ? `<div class="art-reason">${esc(it.reason)}</div>` : ""}
+                      ${closeTag}
+                      <div class="art-right">
+                        <div class="read-col">
+                          <button class="read-btn ${isR ? "checked" : ""}" data-free-read="${esc(it.id)}" title="${isR ? "标记于 " + fRec.readAt + "（点击取消）" : "标为已读"}">
+                            ${isR ? "✓ 已读" : "○ 未读"}
+                          </button>
+                          ${isR ? `<span class="read-time">${fmtShortTime(fRec.readAt)}</span>` : ""}
+                        </div>
+                        ${actionPill}
+                      </div>
+                    </div>
+                    ${diffHtml}
+                  </div>
+                `;
+              }).join("") : '<div class="empty-state">当前筛选条件下没有匹配的普通文章</div>'}
+            </div>
+          </section>
+        `;
+
+        // Bind evolution toggle
+        const evolToggle = document.getElementById("evolToggle");
+        if (evolToggle) {
+          evolToggle.onclick = () => { state.evolOpen = !state.evolOpen; renderMain(); };
+        }
+
+        // Paid read toggle
+        const handlePaidReadToggle = () => {
+          toggleRead(pKey, { type: "paid", title: p.title, articleDate: p.date, paidId: p.id, chars: p.chars });
+          renderSidebar();
+          renderMain();
+        };
+        document.getElementById("heroReadBtn").onclick = handlePaidReadToggle;
+        const frb = document.getElementById("footerReadBtn");
+        if (frb) frb.onclick = handlePaidReadToggle;
+
+        // Paid reader toggle with lazy per-year chunk loading + AES-256-GCM unlock
+        const toggleReader = () => {
+          if (state.readerOpen) {
+            state.readerOpen = false;
+            state.immersive = false;
+            document.getElementById("appRoot").classList.remove("immersive");
+            renderInlineChart();
+            renderMain();
+            return;
+          }
+          if ((window.PAID_TEXTS || {})[String(p.id)]) {
+            state.readerOpen = true;
+            renderMain();
+          } else {
+            state.readerOpen = true;
+            state.readerLoading = true;
+            renderMain();
+            ensureChunkLoaded(`paid_${p.yr}`)
+              .then((ok) => {
+                state.readerLoading = false;
+                if (!ok) state.readerOpen = false;
+                renderMain();
+              })
+              .catch(() => {
+                state.readerLoading = false;
+                state.readerOpen = false;
+                renderMain();
+              });
+          }
+        };
+        document.getElementById("toggleReaderBtn").onclick = toggleReader;
+        const tcb = document.getElementById("toolbarCollapseBtn");
+        if (tcb) tcb.onclick = toggleReader;
+        const fcb = document.getElementById("footerCollapseBtn");
+        if (fcb) fcb.onclick = toggleReader;
+
+        const toggleImmersive = () => {
+          state.immersive = !state.immersive;
+          document.getElementById("appRoot").classList.toggle("immersive", state.immersive);
+          renderInlineChart();
+          renderMain();
+        };
+        const ib = document.getElementById("immersiveBtn");
+        if (ib) ib.onclick = toggleImmersive;
+        const tib = document.getElementById("toolbarImmersiveBtn");
+        if (tib) tib.onclick = toggleImmersive;
+
+        // TOC jump
+        mainEl.querySelectorAll("[data-jump]").forEach(btn => {
+          btn.onclick = () => {
+            const el = document.getElementById(btn.dataset.jump);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          };
+        });
+
+        // Font size
+        mainEl.querySelectorAll(".font-btn[data-fs]").forEach(b => {
+          b.onclick = () => {
+            state.fontSize = b.dataset.fs;
+            prefs.fontSize = state.fontSize;
+            savePrefs(prefs);
+            renderMain();
+          };
+        });
+
+        // Relation tabs
+        mainEl.querySelectorAll("#relTabs .tab").forEach(b => {
+          b.onclick = () => { state.relTab = b.dataset.tab; renderMain(); };
+        });
+
+        // Free read filter & sort
+        mainEl.querySelectorAll("#freeReadFilterCtrl button").forEach(b => {
+          b.onclick = () => { state.freeReadFilter = b.dataset.v; renderMain(); };
+        });
+        mainEl.querySelectorAll("#freeSortCtrl button").forEach(b => {
+          b.onclick = () => { state.freeSort = b.dataset.v; renderMain(); };
+        });
+
+        document.getElementById("autoReadChk").onchange = (e) => {
+          state.autoMarkOnClick = e.target.checked;
+          prefs.autoMarkOnClick = state.autoMarkOnClick;
+          savePrefs(prefs);
+        };
+
+        const subInput = document.getElementById("subSearch");
+        subInput.oninput = (e) => {
+          state.subQuery = e.target.value;
+          const pos = subInput.selectionStart;
+          renderMain();
+          const newInput = document.getElementById("subSearch");
+          newInput.focus();
+          newInput.setSelectionRange(pos, pos);
+        };
+
+        mainEl.querySelectorAll("[data-free-read]").forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.freeRead;
+            const it = p.items.find(x => x.id === id);
+            if (!it) return;
+            toggleRead(freeKey(it), { type: "free", title: it.title, articleDate: it.date, paidId: p.id });
+            renderMain();
+          };
+        });
+
+        mainEl.querySelectorAll("[data-wx-open]").forEach(el => {
+          el.onclick = () => {
+            if (!state.autoMarkOnClick) return;
+            const id = el.dataset.wxOpen;
+            const it = p.items.find(x => x.id === id);
+            if (!it) return;
+            toggleRead(freeKey(it), { type: "free", title: it.title, articleDate: it.date, paidId: p.id }, true);
+            setTimeout(() => renderMain(), 50);
+          };
+        });
+
+        // Fallback modal with lazy texts/fallback.js loader
+        mainEl.querySelectorAll("[data-fb-open]").forEach(el => {
+          el.onclick = () => {
+            const id = el.dataset.fbOpen;
+            const it = p.items.find(x => x.id === id);
+            if (!it) return;
+            const fk = freeKey(it);
+            const meta = { type: "free", title: it.title, articleDate: it.date, paidId: p.id };
+            if (state.autoMarkOnClick) {
+              toggleRead(fk, meta, true);
+              renderMain();
+            }
+            state.modalItemKey = fk;
+            state.modalItemMeta = meta;
+            document.getElementById("modalTitle").textContent = it.title;
+            document.getElementById("modalSub").textContent = `${it.date} · 该篇原微信链接缺失或已删文，直接展示本地存档正文`;
+            refreshModalReadBtn();
+            document.getElementById("modalMask").classList.add("open");
+
+            const showText = () => {
+              const raw = (window.FALLBACK_TEXTS || {})[id];
+              document.getElementById("modalBody").innerHTML = buildReaderParts(raw).html;
+            };
+            if (window.FALLBACK_TEXTS) {
+              showText();
+            } else {
+              document.getElementById("modalBody").innerHTML = "<p>正在加载并解密正文存档…</p>";
+              ensureChunkLoaded("fallback").then((ok) => {
+                if (ok) showText();
+                else document.getElementById("modalBody").innerHTML = "<p>已取消解锁，输入账号密码后即可阅读该篇本地存档。</p>";
+              }).catch(() => {
+                document.getElementById("modalBody").innerHTML = "<p>正文分片加载失败。</p>";
+              });
+            }
+          };
+        });
+      }
+
+      function refreshModalReadBtn() {
+        const btn = document.getElementById("modalReadBtn");
+        const isR = state.modalItemKey && !!readMap[state.modalItemKey];
+        btn.className = "read-btn " + (isR ? "checked" : "");
+        btn.textContent = isR ? "✓ 已读" : "○ 标为已读";
+      }
+
+      document.getElementById("modalReadBtn").onclick = () => {
+        if (!state.modalItemKey) return;
+        toggleRead(state.modalItemKey, state.modalItemMeta);
+        refreshModalReadBtn();
+        renderMain();
+      };
+
+      // Unified 7 x 53 dot-matrix activity engine (每天 / 每周 / 累计总量 share exact same grid!)
+      function buildYearWeeks(year, dayCounts, dayBreakdown) {
+        const pad = n => String(n).padStart(2, "0");
+        const start = new Date(year, 0, 1);
+        const end = new Date(year, 11, 31);
+        const startDow = (start.getDay() + 6) % 7; // Mon=0 .. Sun=6
+        const weeks = [];
+        let curWeek = [];
+        for (let i = 0; i < startDow; i++) curWeek.push(null);
+
+        const cur = new Date(start);
+        while (cur <= end) {
+          const ds = `${cur.getFullYear()}-${pad(cur.getMonth()+1)}-${pad(cur.getDate())}`;
+          const cnt = dayCounts[ds] || 0;
+          const bd = dayBreakdown[ds] || { paid: 0, free: 0 };
+          curWeek.push({ ds, cnt, paid: bd.paid, free: bd.free });
+          if (curWeek.length === 7) {
+            weeks.push(curWeek);
+            curWeek = [];
+          }
+          cur.setDate(cur.getDate() + 1);
+        }
+        if (curWeek.length) {
+          while (curWeek.length < 7) curWeek.push(null);
+          weeks.push(curWeek);
+        }
+        return weeks;
+      }
+
+      function renderActivityMatrixHtml(mode, year, dayCounts, dayBreakdown) {
+        const weeks = buildYearWeeks(year, dayCounts, dayBreakdown);
+        const todayStr = nowLocalIso().date;
+        const weekStats = weeks.map(wk => {
+          let sum = 0, paid = 0, free = 0;
+          const validDays = wk.filter(Boolean);
+          validDays.forEach(d => { sum += d.cnt; paid += d.paid; free += d.free; });
+          const firstDay = validDays[0] ? validDays[0].ds : "";
+          const lastDay = validDays[validDays.length - 1] ? validDays[validDays.length - 1].ds : "";
+          const isFuture = firstDay && firstDay > todayStr;
+          return { sum, paid, free, firstDay, lastDay, isFuture };
+        });
+
+        let yrTotal = 0, yrActiveDays = 0, yrActiveWeeks = 0;
+        weeks.forEach((wk, wi) => {
+          if (weekStats[wi].sum > 0) yrActiveWeeks++;
+          wk.forEach(d => {
+            if (d && d.cnt > 0) { yrTotal += d.cnt; yrActiveDays++; }
+          });
+        });
+
+        const maxWeek = Math.max(1, ...weekStats.map(w => w.sum));
+        // Running cumulative per week
+        let running = 0;
+        const cumByWeek = weekStats.map(w => {
+          running += w.sum;
+          return running;
+        });
+        const maxCum = Math.max(1, running);
+
+        const cells = [];
+        for (let wi = 0; wi < weeks.length; wi++) {
+          const wk = weeks[wi];
+          const ws = weekStats[wi];
+          const cumVal = cumByWeek[wi];
+
+          let litRows = 0;
+          if (mode === "weekly" && ws.sum > 0) {
+            litRows = Math.max(1, Math.min(7, Math.ceil((ws.sum / maxWeek) * 7)));
+          } else if (mode === "cumulative" && cumVal > 0 && !ws.isFuture) {
+            litRows = Math.max(1, Math.min(7, Math.ceil((cumVal / maxCum) * 7)));
+          }
+
+          for (let ri = 0; ri < 7; ri++) {
+            // In grid-auto-flow: column, ri=0 is TOP row, ri=6 is BOTTOM row!
+            const fromBottom = 6 - ri; // 0 at bottom .. 6 at top
+            if (mode === "daily") {
+              const d = wk[ri];
+              if (!d) {
+                cells.push(`<div class="hm-cell empty"></div>`);
+              } else {
+                let lvl = "";
+                if (d.cnt >= 7) lvl = "l4";
+                else if (d.cnt >= 4) lvl = "l3";
+                else if (d.cnt >= 2) lvl = "l2";
+                else if (d.cnt >= 1) lvl = "l1";
+                const tip = d.cnt
+                  ? `${d.ds}：已读 ${d.cnt} 篇（付费 ${d.paid} · 普通 ${d.free}）`
+                  : `${d.ds}：暂无阅读记录`;
+                cells.push(`<div class="hm-cell ${lvl}" data-tip="${esc(tip)}" title="${esc(tip)}"></div>`);
+              }
+            } else if (mode === "weekly") {
+              const isOn = fromBottom < litRows;
+              const rangeLabel = ws.firstDay === ws.lastDay ? ws.firstDay : `${ws.firstDay} ~ ${ws.lastDay}`;
+              const tip = ws.sum
+                ? `第 ${wi + 1} 周（${rangeLabel}）：已读 ${ws.sum} 篇（付费 ${ws.paid} · 普通 ${ws.free}）`
+                : `第 ${wi + 1} 周（${rangeLabel}）：暂无阅读记录`;
+              cells.push(`<div class="hm-cell ${isOn ? "dot-on" : ""}" data-tip="${esc(tip)}" title="${esc(tip)}"></div>`);
+            } else {
+              const isOn = fromBottom < litRows;
+              const rangeLabel = ws.firstDay === ws.lastDay ? ws.firstDay : `${ws.firstDay} ~ ${ws.lastDay}`;
+              const tip = ws.isFuture
+                ? `第 ${wi + 1} 周（${rangeLabel}）：未来日期`
+                : `截至第 ${wi + 1} 周（${ws.lastDay}）：年内累计已读 ${cumVal} 篇（当周 +${ws.sum}）`;
+              cells.push(`<div class="hm-cell ${isOn ? "dot-on" : ""}" data-tip="${esc(tip)}" title="${esc(tip)}"></div>`);
+            }
+          }
+        }
+
+        const months = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+        let defaultTip = "";
+        if (mode === "daily") {
+          defaultTip = `${year} 年累计已读 ${yrTotal} 篇 · 活跃 ${yrActiveDays} 天（悬停或点击小方块查看明细）`;
+        } else if (mode === "weekly") {
+          defaultTip = `${year} 年活跃 ${yrActiveWeeks} 周 · 单周最高 ${yrTotal ? maxWeek : 0} 篇（底部向上点亮 1–7 格）`;
+        } else {
+          defaultTip = `${year} 年累计总量 ${yrTotal} 篇（随周次从左至右阶梯增长）`;
+        }
+
+        const legendHtml = mode === "daily" ? `
+          <div class="hm-legend">
+            <span>少</span>
+            <span class="hm-legend-box" style="background:#f0f1f3"></span>
+            <span class="hm-legend-box" style="background:#bfdbfe"></span>
+            <span class="hm-legend-box" style="background:#60a5fa"></span>
+            <span class="hm-legend-box" style="background:#0b74ff"></span>
+            <span class="hm-legend-box" style="background:#00428a"></span>
+            <span>多</span>
+          </div>
+        ` : "";
+
+        return `
+          <div class="hm-scroll" id="hmScroll">
+            <div class="hm-inner">
+              <div class="hm-grid">${cells.join("")}</div>
+              <div class="hm-months">${months.map(m => `<span>${m}</span>`).join("")}</div>
+            </div>
+          </div>
+          <div class="hm-footer">
+            <div class="hm-tip" id="hmTip">${defaultTip}</div>
+            ${legendHtml}
+          </div>
+        `;
+      }
+
+      function openDashboard() {
+        const st = computeReadStats();
+        const dayBreakdown = {};
+        st.entries.forEach(x => {
+          if (!x.readDate) return;
+          if (!dayBreakdown[x.readDate]) dayBreakdown[x.readDate] = { paid: 0, free: 0 };
+          if (x.type === "paid") dayBreakdown[x.readDate].paid++;
+          else dayBreakdown[x.readDate].free++;
+        });
+
+        const curYear = new Date().getFullYear();
+        const availYears = Array.from(new Set([curYear, ...st.entries.map(x => Number((x.readDate || "").slice(0, 4))).filter(Boolean)])).sort((a, b) => b - a);
+        if (!availYears.includes(state.dashYear)) state.dashYear = curYear;
+
+        const chartInner = renderActivityMatrixHtml(state.dashMode, state.dashYear, st.dayCounts, dayBreakdown);
+
+        const sortedLogs = st.entries.slice().sort((a, b) => (b.readAt || "").localeCompare(a.readAt || ""));
+        const shownLogs = sortedLogs.slice(0, state.dashLogLimit);
+
+        document.getElementById("dashBody").innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">今日已读</div>
+              <div class="kpi-val">${st.todayCnt}</div>
+              <div class="kpi-sub">${st.today}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计付费主文</div>
+              <div class="kpi-val">${st.paidCnt} / ${DATA.stats.paidCount}</div>
+              <div class="kpi-sub">完成度 ${(st.paidCnt * 100 / DATA.stats.paidCount).toFixed(1)}%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">累计普通文章</div>
+              <div class="kpi-val">${st.freeCnt}</div>
+              <div class="kpi-sub">总库 ${DATA.stats.freeCount.toLocaleString()} 篇</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">连续阅读天数</div>
+              <div class="kpi-val">${st.streak} 天</div>
+              <div class="kpi-sub">活跃 ${Object.keys(st.dayCounts).length} 天</div>
+            </div>
+          </div>
+
+          <section class="activity-card">
+            <div class="activity-head">
+              <div class="activity-title">
+                <span>阅读活动</span>
+                <select class="activity-year-sel" id="dashYearSel">
+                  ${availYears.map(y => `<option value="${y}" ${y === state.dashYear ? "selected" : ""}>${y} 年</option>`).join("")}
+                </select>
+              </div>
+              <div class="activity-tabs" id="actTabs">
+                <button class="act-tab ${state.dashMode === "daily" ? "active" : ""}" data-m="daily">每天</button>
+                <button class="act-tab ${state.dashMode === "weekly" ? "active" : ""}" data-m="weekly">每周</button>
+                <button class="act-tab ${state.dashMode === "cumulative" ? "active" : ""}" data-m="cumulative">累计总量</button>
+              </div>
+            </div>
+            ${chartInner}
+          </section>
+
+          <div class="log-section-head">
+            <span>最近阅读打卡记录（共 ${sortedLogs.length} 条）</span>
+            ${sortedLogs.length > state.dashLogLimit ? `<button class="text-link-btn" id="moreLogsBtn">展开更多 (${sortedLogs.length - state.dashLogLimit} 条)</button>` : ""}
+          </div>
+          ${shownLogs.length ? `
+            <div class="log-list">
+              ${shownLogs.map(r => `
+                <div class="log-row">
+                  <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                    <span class="type-pill ${r.type === "paid" ? "type-preheat" : "type-direct"}" style="margin-right:6px;">${r.type === "paid" ? "付费" : "普通"}</span>
+                    <strong>${esc(r.title)}</strong>
+                  </div>
+                  <span class="read-time">${r.readAt}</span>
+                </div>
+              `).join("")}
+            </div>
+          ` : '<div class="empty-state" style="padding:20px;">还没有阅读打卡记录，点击文章旁的「○ 未读」即可开始统计。</div>'}
+        `;
+
+        // Bind activity mode tabs & year selector & cell hover/tap tooltip
+        document.querySelectorAll("#actTabs .act-tab").forEach(btn => {
+          btn.onclick = () => { state.dashMode = btn.dataset.m; openDashboard(); };
+        });
+        const ySel = document.getElementById("dashYearSel");
+        if (ySel) {
+          ySel.onchange = () => { state.dashYear = Number(ySel.value); openDashboard(); };
+        }
+        const tipEl = document.getElementById("hmTip");
+        if (tipEl) {
+          document.querySelectorAll(".hm-cell[data-tip]").forEach(cell => {
+            cell.onmouseenter = () => { tipEl.textContent = cell.dataset.tip; };
+            cell.onclick = () => { tipEl.textContent = cell.dataset.tip; };
+          });
+        }
+        const hmScroll = document.getElementById("hmScroll");
+        if (hmScroll && window.innerWidth <= 900) {
+          // On mobile, scroll heatmap right to show current month immediately!
+          hmScroll.scrollLeft = hmScroll.scrollWidth;
+        }
+        const moreBtn = document.getElementById("moreLogsBtn");
+        if (moreBtn) {
+          moreBtn.onclick = () => { state.dashLogLimit += 30; openDashboard(); };
+        }
+
+        // Bind footer action buttons
+        document.getElementById("exportJsonBtn").onclick = () => {
+          downloadBlob(new Blob([JSON.stringify(readMap, null, 2)], { type: "application/json" }), `记忆承载阅读记录_${st.today}.json`);
+        };
+        document.getElementById("exportCsvBtn").onclick = () => {
+          const rows = [["标记时间", "标记日期", "文章类型", "文章日期", "文章标题", "关联付费文序号", "字数"]];
+          sortedLogs.forEach(r => {
+            rows.push([
+              r.readAt || "", r.readDate || "", r.type === "paid" ? "付费主文" : "普通文",
+              r.articleDate || "", (r.title || "").replace(/"/g, '""'), r.paidId || "", r.chars || ""
+            ]);
+          });
+          const csv = "\uFEFF" + rows.map(r => r.map(x => `"${x}"`).join(",")).join("\n");
+          downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `记忆承载阅读记录_${st.today}.csv`);
+        };
+        document.getElementById("importJsonBtn").onclick = () => document.getElementById("importFileInput").click();
+        document.getElementById("copySyncBtn").onclick = async () => {
+          const txt = JSON.stringify(readMap);
+          try {
+            await navigator.clipboard.writeText(txt);
+            alert(`已复制 ${st.entries.length} 条阅读记录，发到手机/电脑后点「粘贴同步码合并」即可同步！`);
+          } catch (e) {
+            prompt("请全选复制以下同步数据：", txt);
+          }
+        };
+        document.getElementById("pasteSyncBtn").onclick = () => {
+          const raw = prompt("请粘贴从另一台设备复制的同步码（JSON）：");
+          if (!raw) return;
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              readMap = { ...readMap, ...parsed };
+              saveReadMap(readMap);
+              renderSidebar();
+              renderMain();
+              openDashboard();
+              alert("合并同步成功！");
+            }
+          } catch (e) {
+            alert("同步码格式不正确，请确认完整复制。");
+          }
+        };
+
+        document.getElementById("dashMask").classList.add("open");
+      }
+
+      function downloadBlob(blob, filename) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+
+      document.getElementById("importFileInput").onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed && typeof parsed === "object") {
+              readMap = { ...readMap, ...parsed };
+              saveReadMap(readMap);
+              renderSidebar();
+              renderInlineChart();
+              renderMain();
+              openDashboard();
+            }
+          } catch (err) {
+            alert("JSON 格式无效，导入失败");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      };
+
+      // Sidebar controls
+      document.querySelectorAll("#paidReadFilter button").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#paidReadFilter button").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          state.paidReadFilter = btn.dataset.v;
+          renderSidebar();
+        };
+      });
+      document.querySelectorAll("#paidSortCtrl button").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#paidSortCtrl button").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          state.paidSort = btn.dataset.v;
+          renderSidebar();
+        };
+      });
+
+      const gs = document.getElementById("globalSearch");
+      const sc = document.getElementById("searchClear");
+      gs.oninput = () => { state.query = gs.value; sc.classList.toggle("visible", !!gs.value); renderSidebar(); };
+      sc.onclick = () => { gs.value = ""; state.query = ""; sc.classList.remove("visible"); renderSidebar(); };
+
+      document.getElementById("openDashBtn").onclick = openDashboard;
+      document.getElementById("mobileDashBtn").onclick = openDashboard;
+      document.getElementById("dashClose").onclick = () => document.getElementById("dashMask").classList.remove("open");
+      document.getElementById("dashMask").onclick = (e) => { if (e.target.id === "dashMask") document.getElementById("dashMask").classList.remove("open"); };
+      document.getElementById("modalClose").onclick = () => document.getElementById("modalMask").classList.remove("open");
+      document.getElementById("modalMask").onclick = (e) => { if (e.target.id === "modalMask") document.getElementById("modalMask").classList.remove("open"); };
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("modalMask").classList.remove("open");
+          document.getElementById("dashMask").classList.remove("open");
+          if (state.immersive) {
+            state.immersive = false;
+            document.getElementById("appRoot").classList.remove("immersive");
+            renderInlineChart();
+            renderMain();
+          }
+        }
+      });
+
+      document.getElementById("mobileMenuBtn").onclick = () => document.getElementById("sidebar").classList.add("open");
+      document.getElementById("sidebarCloseBtn").onclick = () => document.getElementById("sidebar").classList.remove("open");
+
+      updateLockUi();
+      renderSidebar();
+      renderInlineChart();
+      renderMain();
+    })();
+  </script>
+</body>
+</html>
